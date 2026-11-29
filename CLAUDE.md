@@ -130,7 +130,7 @@ Errors: `{"error":"<code>","message":"..."}`; codes map to `errors.<code>` in th
 | GET `/ir-devices/{code}` | Bearer | validates printed ID, returns online |
 | GET `/status` | Bearer | `{devices:[{code,online,last_seen_at,control_ids[]}]}` for the user's controls |
 | POST `/device/learn` | `X-Device-Key` | device -> backend captured code |
-| POST `/internal/device-status` | `X-Webhook-Secret` | broker webhook; body `{"topic":"irdev/<id>/status","payload":"online\|offline"}` (or `{ir_device_id,status}`); unknown devices ignored |
+| POST `/internal/device-status` | `X-Webhook-Secret` | broker webhook; body `{"topic":"irdev/<id>/status","payload":"online\|offline"}` (or `{ir_device_id,status}`); unknown devices ignored. EMQX Serverless may send the topic with a namespace prefix (`$tenants/<id>/irdev/<id>/status`, seen on LWT messages); the backend matches on a `/` boundary, so keep that tolerance. Payload must be plain `online` (`1`/`true` also accepted); anything else counts as offline. Empty action body in EMQX = rule fields sent as JSON |
 
 ## 7. Action names (contract with firmware, UI and backend)
 

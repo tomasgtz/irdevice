@@ -100,6 +100,8 @@ final class DeviceController
      * POST /internal/device-status — broker webhook (rule on irdev/+/status).
      * Body: {"topic":"irdev/<id>/status","payload":"online"|"offline"}   (or {"ir_device_id","status"})
      * The device publishes retained "online" on connect; the broker publishes its LWT "offline".
+     * EMQX Serverless can prefix the topic with a namespace ("$tenants/<id>/irdev/<code>/status"), so the
+     * topic match is anchored on the "/" boundary instead of the string start.
      */
     public static function statusWebhook(Request $r): array
     {
@@ -111,7 +113,7 @@ final class DeviceController
         $status = $r->input('status');
         if ($code === '') {
             $prefix = preg_quote((string) Config::get('mqtt.topic_prefix', 'irdev'), '#');
-            if (!preg_match('#^' . $prefix . '/([A-Za-z0-9_-]{1,64})/status$#', (string) $r->input('topic', ''), $m)) {
+            if (!preg_match('#(?:^|/)' . $prefix . '/([A-Za-z0-9_-]{1,64})/status$#', (string) $r->input('topic', ''), $m)) {
                 throw new ApiException(422, 'invalid_payload');
             }
             $code = $m[1];
