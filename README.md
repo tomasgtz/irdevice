@@ -34,7 +34,7 @@ Subscribe to `irdev/{ID}/cmd`; JSON payloads:
 
 Status: connect with client id = device ID, LWT topic `irdev/{ID}/status` payload `offline` (retained, QoS 1); after connecting publish `online` (retained, QoS 1) to the same topic.
 
-`action_name` values: TV `power_on power_off ch_up ch_down vol_up vol_down mute input`; AC `power_on power_off mode_cool mode_heat mode_dry mode_fan temp_up temp_down fan_speed swing`; custom buttons `custom_<id>`.
+`action_name` values: TV `power_on power_off ch_up ch_down vol_up vol_down mute input menu ok nav_up nav_down nav_left nav_right`; AC `power_on power_off mode_cool mode_heat mode_dry mode_fan temp_up temp_down fan_speed swing`; custom buttons `custom_<id>`.
 
 ## Local development (no hardware, no broker)
 

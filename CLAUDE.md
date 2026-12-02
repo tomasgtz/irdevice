@@ -134,7 +134,7 @@ Errors: `{"error":"<code>","message":"..."}`; codes map to `errors.<code>` in th
 
 ## 7. Action names (contract with firmware, UI and backend)
 
-- TV: `power_on power_off ch_up ch_down vol_up vol_down mute input`
+- TV: `power_on power_off ch_up ch_down vol_up vol_down mute input menu ok nav_up nav_down nav_left nav_right` (the last six are the menu/D-pad group, `TV_NAV_ACTIONS` in `types.ts`; `Remote.tsx` shows the D-pad only if at least one of them is learned, so TV controls created before they existed look unchanged and can learn them from EditControl)
 - AC: `power_on power_off mode_cool mode_heat mode_dry mode_fan temp_up temp_down fan_speed swing`
 - Custom (both): `custom_<a-z0-9, 1-16>` + a `label`; created from **EditControl**.
 Lists exist in **three places** that must stay in sync: `backend/src/Actions.php`, `frontend/src/api/types.ts`, and the i18n `actions.*` keys.

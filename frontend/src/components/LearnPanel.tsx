@@ -18,7 +18,8 @@ interface Props {
 
 export const actionIcon = (name: string): string =>
   ({ mode_cool: 'snow', mode_heat: 'flame', mode_dry: 'drop', mode_fan: 'fan', temp_up: 'plus', temp_down: 'minus',
-     ch_up: 'up', ch_down: 'down', fan_speed: 'fan' } as Record<string, string>)[name] ?? name;
+     ch_up: 'up', ch_down: 'down', fan_speed: 'fan',
+     nav_up: 'up', nav_down: 'down', nav_left: 'back', nav_right: 'chevron' } as Record<string, string>)[name] ?? name;
 
 /** One capture: tell the backend to put the IR device in learn mode, then poll until the code arrives. */
 export function LearnPanel({ control, actionName, label, onLearned, onClose, closeLabel }: Props) {

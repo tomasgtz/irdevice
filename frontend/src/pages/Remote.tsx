@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { api, ApiError } from '../api/client';
-import type { AcState, Control } from '../api/types';
+import { TV_NAV_ACTIONS, type AcState, type Control } from '../api/types';
 import { useStatus } from '../status/StatusContext';
 import { Icon } from '../components/Icon';
 import { Spinner } from '../components/ui';
@@ -87,6 +87,18 @@ export default function Remote() {
             <Rocker title={t('remote.channel')} up="ch_up" down="ch_down" upIcon="up" downIcon="down" />
           </div>
           <Btn a="input" cls="wide" />
+          {TV_NAV_ACTIONS.some(has) && (
+            <>
+              <Btn a="menu" cls="wide" />
+              <div className="dpad">
+                <button className="dpad-up" disabled={!enabled('nav_up')} onClick={() => send('nav_up')} aria-label={t('actions.nav_up')}><Icon name="up" size={30} /></button>
+                <button className="dpad-left" disabled={!enabled('nav_left')} onClick={() => send('nav_left')} aria-label={t('actions.nav_left')}><Icon name="back" size={30} /></button>
+                <button className="dpad-ok" disabled={!enabled('ok')} onClick={() => send('ok')} aria-label={t('actions.ok')}>{t('actions.ok')}</button>
+                <button className="dpad-right" disabled={!enabled('nav_right')} onClick={() => send('nav_right')} aria-label={t('actions.nav_right')}><Icon name="chevron" size={30} /></button>
+                <button className="dpad-down" disabled={!enabled('nav_down')} onClick={() => send('nav_down')} aria-label={t('actions.nav_down')}><Icon name="down" size={30} /></button>
+              </div>
+            </>
+          )}
         </div>
       ) : (
         <div className="remote">

@@ -48,7 +48,8 @@
   },
   "actions": {
     "power_on": "Encender", "power_off": "Apagar", "ch_up": "Canal +", "ch_down": "Canal −", "vol_up": "Volumen +",
-    "vol_down": "Volumen −", "mute": "Silencio", "input": "Entrada", "mode_cool": "Frío", "mode_heat": "Calor",
+    "vol_down": "Volumen −", "mute": "Silencio", "input": "Entrada",
+    "menu": "Menú", "ok": "OK", "nav_up": "Arriba", "nav_down": "Abajo", "nav_left": "Izquierda", "nav_right": "Derecha", "mode_cool": "Frío", "mode_heat": "Calor",
     "mode_dry": "Deshumidificar", "mode_fan": "Ventilador", "temp_up": "Temperatura +", "temp_down": "Temperatura −",
     "fan_speed": "Velocidad", "swing": "Oscilación"
   },

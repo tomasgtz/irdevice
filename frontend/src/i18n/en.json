@@ -48,7 +48,8 @@
   },
   "actions": {
     "power_on": "Power on", "power_off": "Power off", "ch_up": "Channel +", "ch_down": "Channel −", "vol_up": "Volume +",
-    "vol_down": "Volume −", "mute": "Mute", "input": "Input", "mode_cool": "Cool", "mode_heat": "Heat",
+    "vol_down": "Volume −", "mute": "Mute", "input": "Input",
+    "menu": "Menu", "ok": "OK", "nav_up": "Up", "nav_down": "Down", "nav_left": "Left", "nav_right": "Right", "mode_cool": "Cool", "mode_heat": "Heat",
     "mode_dry": "Dry", "mode_fan": "Fan", "temp_up": "Temperature +", "temp_down": "Temperature −",
     "fan_speed": "Fan speed", "swing": "Swing"
   },

@@ -44,7 +44,12 @@ export interface DeviceStatus {
   control_ids: number[];
 }
 
-export const TV_ACTIONS = ['power_on', 'power_off', 'ch_up', 'ch_down', 'vol_up', 'vol_down', 'mute', 'input'];
+export const TV_ACTIONS = [
+  'power_on', 'power_off', 'ch_up', 'ch_down', 'vol_up', 'vol_down', 'mute', 'input',
+  'menu', 'ok', 'nav_up', 'nav_down', 'nav_left', 'nav_right',
+];
+/** Menu navigation buttons shown as a D-pad on the TV remote. */
+export const TV_NAV_ACTIONS = ['menu', 'ok', 'nav_up', 'nav_down', 'nav_left', 'nav_right'];
 export const AC_ACTIONS = [
   'power_on', 'power_off', 'mode_cool', 'mode_heat', 'mode_dry', 'mode_fan', 'temp_up', 'temp_down', 'fan_speed', 'swing',
 ];

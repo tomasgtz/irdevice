@@ -5,7 +5,7 @@ namespace App;
 
 final class Actions
 {
-    public const TV = ['power_on', 'power_off', 'ch_up', 'ch_down', 'vol_up', 'vol_down', 'mute', 'input'];
+    public const TV = ['power_on', 'power_off', 'ch_up', 'ch_down', 'vol_up', 'vol_down', 'mute', 'input', 'menu', 'ok', 'nav_up', 'nav_down', 'nav_left', 'nav_right'];
     public const AC = ['power_on', 'power_off', 'mode_cool', 'mode_heat', 'mode_dry', 'mode_fan', 'temp_up', 'temp_down', 'fan_speed', 'swing'];
 
     public const AC_MODES = ['cool', 'heat', 'dry', 'fan'];
