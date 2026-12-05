@@ -50,12 +50,20 @@ final class Mqtt
                 CURLOPT_POSTFIELDS     => json_encode(['topic' => $topic, 'payload' => $json, 'qos' => 1, 'retain' => false]),
             ]);
         }
+        $errType = '';  // AWS names the failure in this header (e.g. ForbiddenException, InvalidSignatureException)
+        curl_setopt($ch, CURLOPT_HEADERFUNCTION, static function ($c, $h) use (&$errType) {
+            if (stripos($h, 'x-amzn-errortype:') === 0) {
+                $errType = trim(substr($h, 17));
+            }
+            return strlen($h);
+        });
         $res = curl_exec($ch);
         $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $err = curl_error($ch);
         curl_close($ch);
         if ($res === false || $code >= 300) {
-            error_log("[irdevice] MQTT publish failed ($code): " . (string) $res . ($err !== '' ? " curl: $err" : ''));
+            error_log("[irdevice] MQTT publish failed ($code): " . (string) $res . ($errType !== '' ? " errortype: $errType" : '')
+                . ($err !== '' ? " curl: $err" : ''));
             throw new ApiException(502, 'mqtt_unavailable');
         }
     }
