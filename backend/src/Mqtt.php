@@ -62,7 +62,7 @@ final class Mqtt
 
     /**
      * AWS IoT Core data plane: POST https://<endpoint>/topics/<topic>?qos=1 (body = message payload),
-     * signed with AWS Signature V4 (service "iotdevicegateway"). Dependency-free (no AWS SDK).
+     * signed with AWS Signature V4 (service "iotdata"). Dependency-free (no AWS SDK).
      * Returns [url, curl header lines, body].
      */
     private static function awsRequest(string $topic, string $body): array
@@ -85,7 +85,10 @@ final class Mqtt
 
         $amzDate = gmdate('Ymd\THis\Z');
         $day = gmdate('Ymd');
-        $scope = "$day/$region/iotdevicegateway/aws4_request";
+        // The IoT data-plane REST API is signed as "iotdata" (the AWS SDKs do this); "iotdevicegateway" is only
+        // for MQTT over WebSocket. Overridable with mqtt.aws.sign_service in case AWS ever changes it.
+        $service = (string) ($c['sign_service'] ?? 'iotdata');
+        $scope = "$day/$region/$service/aws4_request";
         $signedHeaders = 'content-type;host;x-amz-date';
         $canonicalRequest = "POST\n$canonicalUri\n$query\n"
             . "content-type:application/json\nhost:$host\nx-amz-date:$amzDate\n\n"
@@ -94,7 +97,7 @@ final class Mqtt
 
         $k = hash_hmac('sha256', $day, 'AWS4' . $secret, true);
         $k = hash_hmac('sha256', $region, $k, true);
-        $k = hash_hmac('sha256', 'iotdevicegateway', $k, true);
+        $k = hash_hmac('sha256', $service, $k, true);
         $k = hash_hmac('sha256', 'aws4_request', $k, true);
         $signature = hash_hmac('sha256', $stringToSign, $k);
 
