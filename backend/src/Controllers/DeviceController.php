@@ -108,10 +108,8 @@ final class DeviceController
         // AWS IoT rule HTTP destinations must be confirmed once: AWS POSTs a confirmation request (no custom
         // headers) containing an enableUrl. We only log it; open that URL once in a browser to enable the rule.
         if (strtolower($r->header('X-Amz-Rules-Engine-Message-Type') ?? '') === 'confirmationrequest') {
-            $url = (string) $r->input('enableUrl', '');
-            if (preg_match('#^https://iot\.[a-z0-9-]+\.amazonaws\.com/#', $url)) {
-                error_log('[irdevice] AWS IoT destination confirmation - open this URL once to enable it: ' . $url);
-            }
+            error_log('[irdevice] AWS IoT destination confirmation request. Open the "enableUrl" below once to enable it: '
+                . json_encode($r->body, JSON_UNESCAPED_SLASHES));
             return ['ok' => true];
         }
         $secret = (string) Config::get('webhook_secret');
