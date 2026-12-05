@@ -17,8 +17,16 @@ return [
     'webhook_secret' => 'CHANGE_ME_webhook_secret',
 
     'mqtt' => [
-        'driver'       => 'log',      // 'log' (dev: writes storage/mqtt.log) | 'emqx' (EMQX REST API over HTTPS)
+        'driver'       => 'log',      // 'log' (dev: writes storage/mqtt.log) | 'aws' (AWS IoT Core) | 'emqx' (EMQX REST API)
         'topic_prefix' => 'irdev',    // commands -> irdev/{id}/cmd ; status -> irdev/{id}/status
+        // AWS IoT Core: IoT Core > Settings > "Device data endpoint" (Data-ATS), region of that endpoint, and an
+        // IAM user's access key limited to iot:Publish on arn:aws:iot:<region>:<account>:topic/irdev/*/cmd
+        'aws' => [
+            'endpoint'   => 'xxxxxxxxxxxxxx-ats.iot.us-east-1.amazonaws.com',
+            'region'     => 'us-east-1',
+            'access_key' => '',
+            'secret_key' => '',
+        ],
         'emqx' => [
             'api_url'    => 'https://YOUR-DEPLOYMENT.emqxsl.com:8443/api/v5',
             'app_id'     => '',
