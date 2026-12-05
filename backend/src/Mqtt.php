@@ -62,8 +62,15 @@ final class Mqtt
         $err = curl_error($ch);
         curl_close($ch);
         if ($res === false || $code >= 300) {
+            $dbg = '';
+            if ($driver === 'aws') {  // non-secret signing inputs, to compare with tools/aws-publish-test.mjs
+                $a = Config::get('mqtt.aws', []);
+                $dbg = ' [v3 url=' . $url . ' region=' . ($a['region'] ?? '') . ' service=' . ($a['sign_service'] ?? 'iotdata')
+                    . ' key=' . substr((string) ($a['access_key'] ?? ''), 0, 8) . '... keylen=' . strlen((string) ($a['access_key'] ?? ''))
+                    . ' secretlen=' . strlen((string) ($a['secret_key'] ?? '')) . ']';
+            }
             error_log("[irdevice] MQTT publish failed ($code): " . (string) $res . ($errType !== '' ? " errortype: $errType" : '')
-                . ($err !== '' ? " curl: $err" : ''));
+                . ($err !== '' ? " curl: $err" : '') . $dbg);
             throw new ApiException(502, 'mqtt_unavailable');
         }
     }
